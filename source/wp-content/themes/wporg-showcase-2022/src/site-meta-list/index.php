@@ -133,15 +133,15 @@ function render( $attributes, $content, $block ) {
 function get_value( $type, $key, $post_id ) {
 	if ( 'taxonomy' === $type ) {
 		$value = get_the_term_list( $post_id, $key, '', ', ' );
-	} else if ( 'meta' === $type ) {
+	} elseif ( 'meta' === $type ) {
 		$value = get_post_meta( $post_id, $key, true );
-	} else if ( 'published' === $key ) {
-		// "other" are special cases.
+	} elseif ( 'published' === $key ) {
+		// The remaining keys are "other" special cases.
 		$value = get_the_date( 'F Y', $post_id );
-	} else if ( 'domain' === $key ) {
+	} elseif ( 'domain' === $key ) {
 		// Domain uses shortcodes to output pretty format.
 		$value = do_shortcode( '<a class="external-link" href="[domain]" target="_blank" rel="noopener">[pretty_domain]</a>' );
-	} else if ( 'post_title' === $key ) {
+	} elseif ( 'post_title' === $key ) {
 		$value = sprintf(
 			'<a href="%s">%s</a>',
 			esc_url( get_permalink( $post_id ) ),
