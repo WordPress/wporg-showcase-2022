@@ -8,7 +8,7 @@
 	},
 	"config": {
 		"platform": {
-			"php": "7.4"
+			"php": "8.4"
 		},
 		"allow-plugins": {
 			"composer/installers": true,
@@ -72,14 +72,12 @@
 		}
 	],
 	"require-dev": {
-		"composer/installers": "~1.0",
-		"dealerdirect/phpcodesniffer-composer-installer": "^0.7.0",
+		"composer/installers": "^2.0",
+		"dealerdirect/phpcodesniffer-composer-installer": "^1.0",
 		"phpcompatibility/phpcompatibility-wp": "*",
-		"phpunit/phpunit": "^7.5.20",
 		"wordpress-meta/pub": "1",
 		"wordpress-meta/wporg-showcase": "1",
 		"wp-coding-standards/wpcs": "^3.4.1",
-		"wp-phpunit/wp-phpunit": "^5.4",
 		"wpackagist-plugin/gutenberg": "*",
 		"wpackagist-plugin/jetpack": "*",
 		"wpackagist-plugin/wordpress-importer": "*",
