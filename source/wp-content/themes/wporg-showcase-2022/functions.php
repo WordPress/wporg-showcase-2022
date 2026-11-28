@@ -560,9 +560,7 @@ function jetpack_related_posts_display( $markup, $post_id, $related_posts ) {
 /**
  * Add fallback posts when less than 3 related sites are found.
  *
- * The fallback is up to 3 recent featured sites, rather than trying to
- * conditionally find other posts by tag/category/etc. This ensures there
- * are always results.
+ * Fills empty slots with random same-category sites, then random featured ones.
  *
  * @param array $results Array of related posts matched by Elasticsearch.
  * @param int   $post_id Post ID of the post for which we are retrieving Related Posts.
@@ -572,18 +570,35 @@ function jetpack_related_posts_results( $results, $post_id ) {
 	if ( ! class_exists( 'Jetpack_RelatedPosts' ) ) {
 		return $results;
 	}
-	$count = count( $results );
-	if ( $count < 3 ) {
+
+	$featured   = get_term_by( 'slug', 'featured', 'category' );
+	$categories = array_diff( wp_get_post_categories( $post_id ), array( $featured ? $featured->term_id : 0 ) );
+	$fallbacks  = array();
+	if ( $categories ) {
+		$fallbacks[] = array( 'category__in' => $categories );
+	}
+	if ( $featured ) {
+		$fallbacks[] = array( 'cat' => $featured->term_id );
+	}
+
+	$exclude = array_merge( array( $post_id ), wp_list_pluck( $results, 'id' ) );
+	foreach ( $fallbacks as $fallback ) {
+		$count = count( $results );
+		if ( $count >= 3 ) {
+			break;
+		}
+
 		$args  = array(
 			'numberposts' => 3 - $count, // Only grab enough to fill 3 slots.
-			'exclude'     => array( $post_id ),
-			'category'    => 'featured',
+			'exclude'     => $exclude,
+			'orderby'     => 'rand',
 		);
-		$posts = get_posts( $args );
+		$posts = get_posts( array_merge( $args, $fallback ) );
 		if ( $posts ) {
 			$jprp = \Jetpack_RelatedPosts::init();
-			foreach ( $posts as $i => $featured_post ) {
-				$results[] = $jprp->get_related_post_data_for_post( $featured_post->ID, $i, $post_id );
+			foreach ( $posts as $fallback_post ) {
+				$results[] = $jprp->get_related_post_data_for_post( $fallback_post->ID, count( $results ), $post_id );
+				$exclude[] = $fallback_post->ID;
 			}
 		}
 	}
