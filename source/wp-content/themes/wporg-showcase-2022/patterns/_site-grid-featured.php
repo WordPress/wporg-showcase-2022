@@ -5,6 +5,8 @@
  * Inserter: no
  *
  * This grid layout shows a specific query, the 18 most recent featured sites.
+ *
+ * @package wporg-showcase-2022
  */
 
 ?>

@@ -3,6 +3,8 @@
  * Title: Screenshot Auditor
  * Slug: wporg-showcase-2022/screenshot-auditor
  * Inserter: no
+ *
+ * @package wporg-showcase-2022
  */
 
 ?>

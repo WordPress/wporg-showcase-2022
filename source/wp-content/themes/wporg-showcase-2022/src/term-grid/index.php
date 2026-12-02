@@ -3,7 +3,7 @@
  * Block Name: Term Grid
  * Description: Display the terms from a given taxonomy as a grid of cards.
  *
- * @package wporg
+ * @package wporg-showcase-2022
  */
 
 namespace WordPressdotorg\Theme\Showcase_2022\Terms_Grid;

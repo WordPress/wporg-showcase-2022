@@ -2,6 +2,8 @@
 /**
  * Title: Related Posts
  * Slug: wporg-showcase-2022/related-posts
+ *
+ * @package wporg-showcase-2022
  */
 
 // This pattern loads the Related Posts block, but the markup for the related

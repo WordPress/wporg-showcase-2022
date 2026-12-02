@@ -1,6 +1,8 @@
 <?php
 /**
  * Shortcodes for the Showcase theme.
+ *
+ * @package wporg-showcase-2022
  */
 
 namespace WordPressdotorg\Theme\Showcase_2022;

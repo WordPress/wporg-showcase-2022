@@ -3,7 +3,15 @@
  * Title: Log in request
  * Slug: wporg-showcase-2022/log-in
  * Inserter: no
+ *
+ * @package wporg-showcase-2022
  */
+
+$login_message = sprintf(
+	/* translators: %s is the login url. */
+	__( '<a href="%s">Log in to your WordPress.org account</a> to continue.', 'wporg' ),
+	esc_url( wp_login_url( home_url( '/' ) . 'submit-a-wordpress-site' ) )
+);
 
 ?>
 
@@ -18,13 +26,7 @@
 	<!-- /wp:paragraph -->
 
 	<!-- wp:paragraph {"align":"center"} -->
-	<p class="has-text-align-center"><?php
-	printf(
-		/* translators: %s is the login url. */
-		wp_kses_post( __( '<a href="%s">Log in to your WordPress.org account</a> to continue.', 'wporg' ) ),
-		esc_url( wp_login_url( home_url( '/' ) . 'submit-a-wordpress-site' ) )
-	);
-	?></p>
+	<p class="has-text-align-center"><?php echo wp_kses_post( $login_message ); ?></p>
 	<!-- /wp:paragraph -->
 
 	<!-- wp:group {"style":{"spacing":{"margin":{"top":"var:preset|spacing|40","bottom":"var:preset|spacing|40"}}},"layout":{"type":"constrained"}} -->

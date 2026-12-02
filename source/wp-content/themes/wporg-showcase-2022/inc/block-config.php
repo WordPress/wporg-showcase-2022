@@ -1,6 +1,8 @@
 <?php
 /**
  * Set up configuration for dynamic blocks.
+ *
+ * @package wporg-showcase-2022
  */
 
 namespace WordPressdotorg\Theme\Showcase_2022\Block_Config;

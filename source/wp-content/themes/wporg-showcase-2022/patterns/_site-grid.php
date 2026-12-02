@@ -5,6 +5,8 @@
  * Inserter: no
  *
  * This grid layout uses the inherited query, for example category archives, etc.
+ *
+ * @package wporg-showcase-2022
  */
 
 ?>

@@ -1,6 +1,8 @@
 <?php
 /**
  * Render the taxonomy terms grid.
+ *
+ * @package wporg-showcase-2022
  */
 
 $args = array(

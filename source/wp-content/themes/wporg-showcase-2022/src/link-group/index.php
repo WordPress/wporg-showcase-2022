@@ -3,7 +3,7 @@
  * Block Name: Link Group
  * Description: Groups children components in anchor tag.
  *
- * @package wporg
+ * @package wporg-showcase-2022
  */
 
 namespace WordPressdotorg\Theme\Showcase_2022\Link_Group;

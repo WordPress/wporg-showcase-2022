@@ -3,7 +3,7 @@
  * Block Name: Site Screenshot
  * Description: Display a screenshot of the site.
  *
- * @package wporg
+ * @package wporg-showcase-2022
  */
 
 namespace WordPressdotorg\Theme\Showcase_2022\Site_Screenshot;
@@ -28,9 +28,9 @@ function init() {
 /**
  * Returns url of site screenshot image.
  *
- * @param WP_Post $post
- * @param string  $type
- * @param string  $size
+ * @param WP_Post $post The showcase site's post.
+ * @param string  $type The screenshot type, `desktop` or `mobile`.
+ * @param string  $size The registered image size to return.
  * @return string
  */
 function get_site_screenshot_src( $post, $type = 'desktop', $size = 'screenshot-desktop' ) {
@@ -62,7 +62,7 @@ function get_site_screenshot_src( $post, $type = 'desktop', $size = 'screenshot-
 			'https://s0.wp.com/mshots/v1/' . rawurlencode( $requested_url ),
 		);
 	} elseif ( function_exists( 'jetpack_photon_url' ) ) {
-		// Use Jetpack cache for non mShot images
+		// Use Jetpack cache for non mShot images.
 		$screenshot_url = jetpack_photon_url( $screenshot_url );
 	}
 
