@@ -6,6 +6,8 @@
 	"support": {
 		"issues": "https://github.com/WordPress/wporg-showcase-2022/issues"
 	},
+	"minimum-stability": "alpha",
+	"prefer-stable": true,
 	"config": {
 		"platform": {
 			"php": "8.4"
@@ -73,11 +75,8 @@
 	],
 	"require-dev": {
 		"composer/installers": "^2.0",
-		"dealerdirect/phpcodesniffer-composer-installer": "^1.0",
-		"phpcompatibility/phpcompatibility-wp": "*",
 		"wordpress-meta/pub": "1",
 		"wordpress-meta/wporg-showcase": "1",
-		"wp-coding-standards/wpcs": "^3.4.1",
 		"wpackagist-plugin/gutenberg": "*",
 		"wpackagist-plugin/jetpack": "*",
 		"wpackagist-plugin/wordpress-importer": "*",
