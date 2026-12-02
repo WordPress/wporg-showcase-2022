@@ -33,7 +33,7 @@ add_shortcode(
 			return '';
 		}
 
-		$pretty_domain = str_replace( 'www.', '', wp_parse_url( $domain, PHP_URL_HOST ) );
+		$pretty_domain = str_replace( 'www.', '', (string) wp_parse_url( $domain, PHP_URL_HOST ) );
 		// If the entered URL has a path, that should be included.
 		$path = wp_parse_url( $domain, PHP_URL_PATH );
 		if ( '/' !== $path ) {

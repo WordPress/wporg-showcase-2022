@@ -11,11 +11,11 @@ wp-cli.yml
 .wp-env.override.json
 
 # Configs from wporg-repo-tools.
-.eslintrc.js
-eslint.config.js
-.prettierrc.js
-.stylelintrc
-phpcs.xml.dist
+/.eslintrc.js
+/eslint.config.js
+/.prettierrc.js
+/.stylelintrc
+/phpcs.xml.dist
 
 # Ignore everything in source...
 /source/wp-content/*

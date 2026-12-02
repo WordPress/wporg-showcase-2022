@@ -44,7 +44,7 @@ Local seed content comes from `env/showcase-posts.xml` and `env/showcase-pages.x
 
 ## Linting configuration
 
-`.eslintrc.js`, `eslint.config.js`, `.prettierrc.js`, `.stylelintrc`, and `phpcs.xml.dist` are **generated** by `npm run setup:tools` from `wporg-repo-tools` and are gitignored. Note that `setup:tools` skips files that already exist — delete a generated config to pull a fresh copy after updating `wporg-repo-tools`. The committed `phpcs.xml` imports `phpcs.xml.dist` and layers on project overrides: it scopes linting to the theme and relaxes escaping, embedded-PHP, and filename rules inside `patterns/`. PHPCompatibility comes in through the shared `wporg` standard, which checks against PHP 8.4+.
+`.eslintrc.js`, `eslint.config.js`, `.prettierrc.js`, `.stylelintrc`, and `phpcs.xml.dist` are **generated** at the repo root by `npm run setup:tools` from `wporg-repo-tools` and are gitignored; the theme's committed `eslint.config.js` loads the root one, because wp-scripts only looks next to the nearest `package.json`. `setup:tools` asks before overwriting an existing config and defaults to no, so non-interactive runs keep the old copy — delete a generated config first to pull a fresh one after updating `wporg-repo-tools`. The committed `phpcs.xml` imports `phpcs.xml.dist` and layers on project overrides: it scopes linting to the theme and relaxes escaping, embedded-PHP, and filename rules inside `patterns/`. PHPCompatibility comes in through the shared `wporg` standard, which checks against PHP 8.4+.
 
 ## Theme architecture
 

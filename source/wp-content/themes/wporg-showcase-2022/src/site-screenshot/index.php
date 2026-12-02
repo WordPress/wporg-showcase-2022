@@ -93,7 +93,7 @@ function inject_background_color( $block_content, $block ) {
 	// Use the html tag processer to merge with any existing styles.
 	$html = new \WP_HTML_Tag_Processor( $block_content );
 	$html->next_tag();
-	$style = $html->get_attribute( 'style' );
+	$style = (string) $html->get_attribute( 'style' );
 
 	// Remove existing background if there is one.
 	$style  = preg_replace( '/background-color:[^;]+;/', '', $style );
