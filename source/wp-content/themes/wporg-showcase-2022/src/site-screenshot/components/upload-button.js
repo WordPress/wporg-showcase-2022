@@ -35,18 +35,21 @@ function getMediaDetails( media, size = 'screenshot-desktop' ) {
 }
 
 function ScreenshotUpload( { metaKey, label, noticeUI, noticeOperations } ) {
-	const { meta, media, mediaId, mediaUpload } = useSelect( ( select ) => {
-		const _meta = select( editorStore ).getEditedPostAttribute( 'meta' );
-		const _mediaId = _meta[ metaKey ];
-		const _media = _mediaId ? select( coreStore ).getMedia( _mediaId, { context: 'view' } ) : null;
+	const { meta, media, mediaId, mediaUpload } = useSelect(
+		( select ) => {
+			const _meta = select( editorStore ).getEditedPostAttribute( 'meta' );
+			const _mediaId = _meta[ metaKey ];
+			const _media = _mediaId ? select( coreStore ).getMedia( _mediaId, { context: 'view' } ) : null;
 
-		return {
-			meta: _meta,
-			mediaId: _mediaId,
-			media: _media,
-			mediaUpload: select( blockEditorStore ).getSettings().mediaUpload,
-		};
-	}, [] );
+			return {
+				meta: _meta,
+				mediaId: _mediaId,
+				media: _media,
+				mediaUpload: select( blockEditorStore ).getSettings().mediaUpload,
+			};
+		},
+		[ metaKey ]
+	);
 	const { editPost } = useDispatch( editorStore );
 	const toggleRef = useRef();
 	const [ isLoading, setIsLoading ] = useState( false );
