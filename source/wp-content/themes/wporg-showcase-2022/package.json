@@ -23,8 +23,8 @@
 		"@wordpress/server-side-render": "6.27.0"
 	},
 	"devDependencies": {
-		"@wordpress/scripts": "33.0.0",
-		"@wordpress/eslint-plugin": "25.7.0",
+		"@wordpress/scripts": "37.2.0",
+		"@wordpress/eslint-plugin": "28.2.0",
 		"rtlcss-webpack-plugin": "4.0.7"
 	},
 	"eslintConfig": {
