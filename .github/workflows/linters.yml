@@ -17,4 +17,5 @@ jobs:
       - name: Lint and build
         uses: WordPress/wporg-repo-tools/.github/actions/lint@add/fast-lint
         with:
+          text-domain: wporg
           build: true
