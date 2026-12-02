@@ -16,3 +16,7 @@ jobs:
       # Installs only what linting needs, from cache; no separate setup step.
       - name: Lint
         uses: WordPress/wporg-repo-tools/.github/actions/lint@add/fast-lint
+
+      # The only build check before merge: build.yml runs on trunk only.
+      - name: Build
+        run: npm run build --workspaces --if-present
