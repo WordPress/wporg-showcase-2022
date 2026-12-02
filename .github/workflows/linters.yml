@@ -13,10 +13,8 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@c85c95e3d7251135ab7dc9ce3241c5835cc595a9 # v3.5.3
 
-      # Installs only what linting needs, from cache; no separate setup step.
-      - name: Lint
+      # Installs only what linting needs, from cache. Builds too: build.yml runs on trunk only.
+      - name: Lint and build
         uses: WordPress/wporg-repo-tools/.github/actions/lint@add/fast-lint
-
-      # The only build check before merge: build.yml runs on trunk only.
-      - name: Build
-        run: npm run build --workspaces --if-present
+        with:
+          build: true
