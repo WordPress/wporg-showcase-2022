@@ -16,6 +16,7 @@ import countries from './countries.json';
 
 const SITE_POST_TYPE = 'post';
 
+/** Country options for the Country combobox. */
 const COUNTRY_OPTIONS = countries.map( ( country ) => ( { value: country, label: country } ) );
 
 const MetaPanel = () => {
