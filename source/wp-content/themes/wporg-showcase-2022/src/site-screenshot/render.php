@@ -1,6 +1,8 @@
 <?php
 /**
  * Display the screenshot, using the Interactivity API to load if mshots.
+ *
+ * @package wporg-showcase-2022
  */
 
 namespace WordPressdotorg\Theme\Showcase_2022\Site_Screenshot;
@@ -41,10 +43,13 @@ if ( $has_responsive_images ) {
 	if ( 'grid' === $attributes['location'] ) {
 		// On very large screens, columns are a fixed size.
 		$sizes = '(min-width: 1920px) 533px,';
-		// Handle dynamic column sizes. This math is not really reflective of the
-		// layout, but it works well. Real math would be tricky due to the scaling
-		// column gap value (--wp--preset--spacing--40).
-		// See https://css-tricks.com/a-guide-to-the-responsive-images-syntax-in-html/#aa-being-more-chill-about-sizes
+
+		/*
+		 * Handle dynamic column sizes. This math is not really reflective of the
+		 * layout, but it works well. Real math would be tricky due to the scaling
+		 * column gap value (--wp--preset--spacing--40).
+		 * See https://css-tricks.com/a-guide-to-the-responsive-images-syntax-in-html/#aa-being-more-chill-about-sizes
+		 */
 		$sizes .= '(min-width: 1601px) calc(25vw + 30px),';
 		$sizes .= '(min-width: 801px) calc(50vw - 125px),';
 		// One column—this one's actually accurate! At one column, we only need to

@@ -3,7 +3,7 @@
  * Block Name: Site Meta List
  * Description: Display a site meta data as a list.
  *
- * @package wporg
+ * @package wporg-showcase-2022
  */
 
 namespace WordPressdotorg\Theme\Showcase_2022\Site_Meta_List;

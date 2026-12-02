@@ -3,6 +3,8 @@
  * Title: 404
  * Slug: wporg-showcase-2022/404
  * Inserter: no
+ *
+ * @package wporg-showcase-2022
  */
 
 declare( strict_types = 1 );

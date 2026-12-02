@@ -1,10 +1,15 @@
 <?php
+/**
+ * Theme setup, hooks, and helpers for the Showcase theme.
+ *
+ * @package wporg-showcase-2022
+ */
 
 namespace WordPressdotorg\Theme\Showcase_2022;
 
 use function WordPressdotorg\Theme\Showcase_2022\Site_Screenshot\get_site_screenshot_src;
 
-// Block files
+// Block files.
 require_once __DIR__ . '/src/link-group/index.php';
 require_once __DIR__ . '/src/site-edit-link/index.php';
 require_once __DIR__ . '/src/site-link/index.php';
@@ -15,7 +20,7 @@ require_once __DIR__ . '/src/term-grid/index.php';
 require_once __DIR__ . '/inc/shortcodes.php';
 require_once __DIR__ . '/inc/block-config.php';
 
-// Filters and Actions
+// Filters and Actions.
 add_action( 'wp_enqueue_scripts', __NAMESPACE__ . '\enqueue_assets' );
 add_action( 'wp_enqueue_scripts', __NAMESPACE__ . '\maybe_dequeue_assets' );
 add_action( 'init', __NAMESPACE__ . '\setup_theme' );
@@ -39,7 +44,7 @@ add_filter( 'body_class', __NAMESPACE__ . '\remove_404_body_class' );
 
 // Enable auto-fill using user information.
 add_filter( 'jetpack_auto_fill_logged_in_user', '__return_true' );
-// Remove Jetpack CSS on frontend
+// Remove Jetpack CSS on frontend.
 add_filter( 'jetpack_implode_frontend_css', '__return_false', 99 );
 
 /**
@@ -222,14 +227,14 @@ function setup_theme() {
 /**
  * Retrieve the domain from post meta.
  *
- * @param WP_Post $post
- * @param boolean $rem_trail_slash
+ * @param WP_Post $post            The showcase site's post.
+ * @param boolean $rem_trail_slash Whether to remove a trailing slash.
  * @return string
  */
 function get_site_domain( $post, $rem_trail_slash = false ) {
 	$domain = get_post_meta( $post->ID, 'domain', true );
 
-	// remove trailing slash
+	// Remove trailing slash.
 	if ( $rem_trail_slash && ( strrpos( $domain, '/' ) === ( strlen( $domain ) - 1 ) ) ) {
 		$domain = substr( $domain, 0, strlen( $domain ) - 1 );
 	}
@@ -297,7 +302,9 @@ function modify_excerpt_more() {
  *
  * See: https://github.com/WordPress/gutenberg/issues/41184
  *
- * @return string
+ * @param array    $query The query vars built from the block's attributes.
+ * @param WP_Block $block The Query Loop block instance.
+ * @return array
  */
 function modify_query_loop_block_query_vars( $query, $block ) {
 	if ( isset( $block->context['query']['sticky'] ) && 'only' === $block->context['query']['sticky'] ) {
@@ -323,6 +330,7 @@ function modify_query_loop_block_query_vars( $query, $block ) {
 /**
  * Modifies the search & archive queries.
  *
+ * @param WP_Query $query The query being set up.
  * @return WP_Query
  */
 function modify_search_query( $query ) {
@@ -352,7 +360,7 @@ function redirect_urls() {
 		if ( ! is_user_logged_in() ) {
 			$template_slug = 'page-log-in';
 
-			// This is returned by locate_block_template if not block template is found
+			// This is returned by locate_block_template if no block template is found.
 			$fallback = locate_template( __DIR__ . "/templates/$template_slug.html" );
 
 			// This internally sets the $template_slug to be the active template.
@@ -371,7 +379,7 @@ function redirect_urls() {
 /**
  * Robots "noindex" rules for specific parts of the Learn site.
  *
- * @param bool $noindex
+ * @param bool $noindex Whether the current request should be noindexed.
  *
  * @return bool
  */
@@ -406,21 +414,21 @@ function document_title( $parts ) {
 		$parts['tagline'] = __( 'WordPress.org', 'wporg' );
 	} else {
 		if ( is_single() ) {
-			// translators: %s: Name of the site
+			// translators: %s: Name of the site.
 			$parts['title'] = sprintf( __( '%s - WordPress Showcase', 'wporg' ), $parts['title'] );
 		} elseif ( is_tag() ) {
-			// translators: %s: The name of the tag
+			// translators: %s: The name of the tag.
 			$parts['title'] = sprintf( __( 'Showcase sites tagged as "%s"', 'wporg' ), strtolower( $parts['title'] ) );
 		} elseif ( is_category() ) {
-			// translators: %s: The name of the tag
+			// translators: %s: The name of the category.
 			$parts['title'] = sprintf( __( 'Showcase sites categorized as "%s"', 'wporg' ), strtolower( $parts['title'] ) );
 		} elseif ( is_author() ) {
-			// translators: %s: Author name
+			// translators: %s: Author name.
 			$parts['title'] = sprintf( __( 'Showcase sites by %s', 'wporg' ), $parts['title'] );
 		} else {
 			$term_names = wp_list_pluck( get_applied_filter_list(), 'name' );
 			if ( $term_names ) {
-				// translators: %s: list of terms used for filtering
+				// translators: %s: List of terms used for filtering.
 				$parts['title'] = sprintf( __( 'Showcase sites filtered by: %s', 'wporg' ), implode( ', ', $term_names ) );
 			}
 		}
@@ -428,7 +436,7 @@ function document_title( $parts ) {
 		// If results are paged and the max number of pages is known.
 		if ( is_paged() && $wp_query->max_num_pages ) {
 			$parts['page'] = sprintf(
-				// translators: 1: current page number, 2: total number of pages
+				// translators: 1: Current page number, 2: Total number of pages.
 				__( 'Page %1$s of %2$s', 'wporg' ),
 				get_query_var( 'paged' ),
 				$wp_query->max_num_pages
@@ -498,6 +506,10 @@ function add_social_meta_tags() {
 
 /**
  * Provide mShot images to Jetpack related posts.
+ *
+ * @param array $media   Images Jetpack found for the post.
+ * @param int   $post_id The post ID.
+ * @return array
  */
 function jetpack_fallback_image( $media, $post_id ) {
 	if ( $media ) {
@@ -656,6 +668,11 @@ function redirect_term_archives() {
 
 /**
  * Remove the "featured" category from frontend display.
+ *
+ * @param WP_Term[]|false|WP_Error $terms    The post's terms.
+ * @param int                      $post_id  The post ID.
+ * @param string                   $taxonomy The taxonomy the terms are from.
+ * @return WP_Term[]|false|WP_Error
  */
 function remove_featured_category_frontend( $terms, $post_id, $taxonomy ) {
 	// Return early if admin or REST request.

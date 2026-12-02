@@ -3,6 +3,8 @@
  * Title: Browse terms page
  * Slug: wporg-showcase-2022/page-browse
  * Inserter: no
+ *
+ * @package wporg-showcase-2022
  */
 
 ?>
@@ -17,7 +19,7 @@
 		<!-- wp:group {"layout":{"type":"default"}} -->
 		<div class="wp-block-group">
 			<!-- wp:heading {"level":2,"style":{"typography":{"fontStyle":"large","fontWeight":"400"}},"fontSize":"normal","fontFamily":"inter"} -->
-			<h2 class="wp-block-heading has-inter-font-family has-large-font-size" style="font-style:normal;font-weight:400"><?php _e( 'Categories', 'wporg' ); ?></h2>
+			<h2 class="wp-block-heading has-inter-font-family has-large-font-size" style="font-style:normal;font-weight:400"><?php esc_html_e( 'Categories', 'wporg' ); ?></h2>
 			<!-- /wp:heading -->
 
 			<!-- wp:wporg/term-grid {"showPostCounts":true} /-->
@@ -27,7 +29,7 @@
 		<!-- wp:group {"layout":{"type":"default"}} -->
 		<div class="wp-block-group">
 			<!-- wp:heading {"level":2,"style":{"typography":{"fontStyle":"normal","fontWeight":"400"}},"fontSize":"large","fontFamily":"inter"} -->
-			<h2 class="wp-block-heading has-inter-font-family has-large-font-size" style="font-style:normal;font-weight:400"><?php _e( 'Flavors', 'wporg' ); ?></h2>
+			<h2 class="wp-block-heading has-inter-font-family has-large-font-size" style="font-style:normal;font-weight:400"><?php esc_html_e( 'Flavors', 'wporg' ); ?></h2>
 			<!-- /wp:heading -->
 
 			<!-- wp:wporg/term-grid {"showPostCounts":true,"term":"flavor"} /-->
@@ -37,7 +39,7 @@
 		<!-- wp:group {"layout":{"type":"default"}} -->
 		<div class="wp-block-group">
 			<!-- wp:heading {"level":2,"style":{"typography":{"fontStyle":"large","fontWeight":"400"}},"fontSize":"normal","fontFamily":"inter"} -->
-			<h2 class="wp-block-heading has-inter-font-family has-large-font-size" style="font-style:normal;font-weight:400"><?php _e( 'Tags', 'wporg' ); ?></h2>
+			<h2 class="wp-block-heading has-inter-font-family has-large-font-size" style="font-style:normal;font-weight:400"><?php esc_html_e( 'Tags', 'wporg' ); ?></h2>
 			<!-- /wp:heading -->
 
 			<!-- wp:wporg/tags-archive /-->

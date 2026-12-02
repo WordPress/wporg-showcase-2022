@@ -1,6 +1,8 @@
 <?php
 /**
  * Render the post tags list by initial letter.
+ *
+ * @package wporg-showcase-2022
  */
 
 $args = array(

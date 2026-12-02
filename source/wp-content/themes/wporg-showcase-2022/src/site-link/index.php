@@ -3,7 +3,7 @@
  * Block Name: Site Link
  * Description: Displays a pretty link to the site.
  *
- * @package wporg
+ * @package wporg-showcase-2022
  */
 
 namespace WordPressdotorg\Theme\Showcase_2022\Site_Link;

@@ -3,7 +3,7 @@
  * Block Name: Tags Archive
  * Description: Display a list of tags alphabetically.
  *
- * @package wporg
+ * @package wporg-showcase-2022
  */
 
 namespace WordPressdotorg\Theme\Showcase_2022\Tags_Archive;

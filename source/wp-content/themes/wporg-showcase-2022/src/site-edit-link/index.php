@@ -3,7 +3,7 @@
  * Block Name: Site Edit Link
  * Description: Displays a link to edit the site in the admin.
  *
- * @package wporg
+ * @package wporg-showcase-2022
  */
 
 namespace WordPressdotorg\Theme\Showcase_2022\Site_Edit_link;

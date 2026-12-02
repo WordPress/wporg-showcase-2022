@@ -5,6 +5,8 @@
  * Inserter: no
  *
  * This nav bar has no site title, so it should be used on the home page.
+ *
+ * @package wporg-showcase-2022
  */
 
 ?>

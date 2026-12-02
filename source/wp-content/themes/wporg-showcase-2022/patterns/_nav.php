@@ -5,6 +5,8 @@
  * Inserter: no
  *
  * This nav bar also has the site title, so it should be used on interior pages.
+ *
+ * @package wporg-showcase-2022
  */
 
 ?>

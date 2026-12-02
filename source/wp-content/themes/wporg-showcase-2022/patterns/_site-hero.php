@@ -5,6 +5,8 @@
  * Inserter: no
  *
  * This renders a random single sticky (hero featured) site.
+ *
+ * @package wporg-showcase-2022
  */
 
 ?>
