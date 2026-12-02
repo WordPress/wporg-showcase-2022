@@ -21,6 +21,8 @@ jobs:
       - name: Trim the repo down to just the theme
         run: |
           rm -rf source/wp-content/themes/wporg-showcase-2022/node_modules
+          # Dev-only: it loads the repo-root ESLint config, which isn't shipped.
+          rm -f source/wp-content/themes/wporg-showcase-2022/eslint.config.js
           mv source/wp-content/themes/wporg-showcase-2022 $RUNNER_TEMP
           git rm -rfq .
           rm -rf *

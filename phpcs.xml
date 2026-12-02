@@ -11,7 +11,7 @@
 	<exclude-pattern>source/wp-content/mu-plugins/*</exclude-pattern>
 	<exclude-pattern>source/wp-content/themes/wporg-showcase/*</exclude-pattern>
 	<exclude-pattern>source/wp-content/themes/wporg-parent-2021/*</exclude-pattern>
-	<exclude-pattern>env/*</exclude-pattern>
+	<exclude-pattern type="relative">^env/*</exclude-pattern>
 
 	<!-- Import the shared PHPCS settings. -->
 	<rule ref="./phpcs.xml.dist" />
