@@ -3,7 +3,7 @@
  */
 import { __ } from '@wordpress/i18n';
 import { BaseControl, Button, ColorIndicator, PanelRow, TextControl, ToggleControl } from '@wordpress/components';
-import { Icon, warning } from '@wordpress/icons';
+import { Icon, caution } from '@wordpress/icons';
 import { store as editorStore } from '@wordpress/editor';
 import { useSelect } from '@wordpress/data';
 import { useEffect, useState } from '@wordpress/element';
@@ -62,7 +62,7 @@ function ColorControl( { label, description } ) {
 					{ isValid ? (
 						<ColorIndicator colorValue={ value } />
 					) : (
-						<Icon fill="#cc1818" icon={ warning } />
+						<Icon color="#cc1818" icon={ caution } />
 					) }
 					<TextControl label={ label } hideLabelFromVision value={ value } onChange={ onUpdate } />
 					<Button onClick={ () => onUpdate( DEFAULT_COLOR ) }>{ __( 'Reset', 'wporg' ) }</Button>
