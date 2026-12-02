@@ -16,7 +16,7 @@ add_filter( 'wporg_query_filter_options_sort', __NAMESPACE__ . '\get_sort_option
 add_action( 'wporg_query_filter_in_form', __NAMESPACE__ . '\inject_other_filters' );
 add_action( 'pre_get_posts', __NAMESPACE__ . '\modify_query' );
 add_filter( 'wporg_block_navigation_menus', __NAMESPACE__ . '\add_site_navigation_menus' );
-add_filter( 'render_block_core/query-title', __NAMESPACE__ . '\update_archive_title', 10, 3 );
+add_filter( 'render_block_core/query-title', __NAMESPACE__ . '\update_archive_title', 10, 2 );
 
 /**
  * Update the query total label to reflect "sites" found.
@@ -42,18 +42,17 @@ function update_query_total_label( $label, $found_posts ) {
 /**
  * Get the list of tags for the filters.
  *
- * @param array $options The options for this filter.
  * @return array New list of tag options.
  */
-function get_post_tag_options( $options ) {
+function get_post_tag_options() {
 	global $wp_query;
 	// Get top 20 tags ordered by count, then sort them alphabetically.
 	$tags = get_terms(
 		array(
 			'taxonomy' => 'post_tag',
-			'orderby' => 'count',
-			'order' => 'DESC',
-			'number' => 20,
+			'orderby'  => 'count',
+			'order'    => 'DESC',
+			'number'   => 20,
 		)
 	);
 	usort(
@@ -63,18 +62,18 @@ function get_post_tag_options( $options ) {
 		}
 	);
 	$selected = isset( $wp_query->query['tag'] ) ? (array) $wp_query->query['tag'] : array();
-	$count = count( $selected );
-	$label = sprintf(
+	$count    = count( $selected );
+	$label    = sprintf(
 		/* translators: The dropdown label for filtering, %s is the selected term count. */
 		_n( 'Popular tags <span>%s</span>', 'Popular tags <span>%s</span>', $count, 'wporg' ),
 		$count
 	);
 	return array(
-		'label' => $label,
-		'title' => __( 'Popular tags', 'wporg' ),
-		'key' => 'tag',
-		'action' => home_url( '/archives/' ),
-		'options' => array_combine( wp_list_pluck( $tags, 'slug' ), wp_list_pluck( $tags, 'name' ) ),
+		'label'    => $label,
+		'title'    => __( 'Popular tags', 'wporg' ),
+		'key'      => 'tag',
+		'action'   => home_url( '/archives/' ),
+		'options'  => array_combine( wp_list_pluck( $tags, 'slug' ), wp_list_pluck( $tags, 'name' ) ),
 		'selected' => $selected,
 	);
 }
@@ -82,30 +81,29 @@ function get_post_tag_options( $options ) {
 /**
  * Get the list of flavors for the filters.
  *
- * @param array $options The options for this filter.
  * @return array New list of flavor options.
  */
-function get_flavor_options( $options ) {
+function get_flavor_options() {
 	global $wp_query;
-	$flavors = get_terms(
+	$flavors  = get_terms(
 		array(
 			'taxonomy' => 'flavor',
-			'orderby' => 'name',
+			'orderby'  => 'name',
 		)
 	);
 	$selected = isset( $wp_query->query['flavor'] ) ? (array) $wp_query->query['flavor'] : array();
-	$count = count( $selected );
-	$label = sprintf(
+	$count    = count( $selected );
+	$label    = sprintf(
 		/* translators: The dropdown label for filtering, %s is the selected term count. */
 		_n( 'Flavors <span>%s</span>', 'Flavors <span>%s</span>', $count, 'wporg' ),
 		$count
 	);
 	return array(
-		'label' => $label,
-		'title' => __( 'Flavors', 'wporg' ),
-		'key' => 'flavor',
-		'action' => home_url( '/archives/' ),
-		'options' => array_combine( wp_list_pluck( $flavors, 'slug' ), wp_list_pluck( $flavors, 'name' ) ),
+		'label'    => $label,
+		'title'    => __( 'Flavors', 'wporg' ),
+		'key'      => 'flavor',
+		'action'   => home_url( '/archives/' ),
+		'options'  => array_combine( wp_list_pluck( $flavors, 'slug' ), wp_list_pluck( $flavors, 'name' ) ),
 		'selected' => $selected,
 	);
 }
@@ -113,15 +111,14 @@ function get_flavor_options( $options ) {
 /**
  * Get the list of categories for the filters.
  *
- * @param array $options The options for this filter.
  * @return array New list of category options.
  */
-function get_category_options( $options ) {
+function get_category_options() {
 	global $wp_query;
 
-	$args = array(
+	$args     = array(
 		'taxonomy' => 'category',
-		'orderby' => 'name',
+		'orderby'  => 'name',
 	);
 	$featured = get_term_by( 'slug', 'featured', 'category' );
 	if ( $featured ) {
@@ -147,11 +144,11 @@ function get_category_options( $options ) {
 		$count
 	);
 	return array(
-		'label' => $label,
-		'title' => __( 'Categories', 'wporg' ),
-		'key' => 'cat',
-		'action' => home_url( '/archives/' ),
-		'options' => array_combine( wp_list_pluck( $categories, 'term_id' ), wp_list_pluck( $categories, 'name' ) ),
+		'label'    => $label,
+		'title'    => __( 'Categories', 'wporg' ),
+		'key'      => 'cat',
+		'action'   => home_url( '/archives/' ),
+		'options'  => array_combine( wp_list_pluck( $categories, 'term_id' ), wp_list_pluck( $categories, 'name' ) ),
 		'selected' => $selected,
 	);
 }
@@ -159,14 +156,13 @@ function get_category_options( $options ) {
 /**
  * Provide a list of sort options.
  *
- * @param array $options The options for this filter.
  * @return array New list of category options.
  */
-function get_sort_options( $options ) {
+function get_sort_options() {
 	global $wp_query;
 	$orderby = strtolower( $wp_query->get( 'orderby', 'date' ) );
-	$order = strtolower( $wp_query->get( 'order', 'desc' ) );
-	$sort = $orderby . '_' . $order;
+	$order   = strtolower( $wp_query->get( 'order', 'desc' ) );
+	$sort    = $orderby . '_' . $order;
 
 	$label = __( 'Sort', 'wporg' );
 	switch ( $sort ) {
@@ -179,13 +175,13 @@ function get_sort_options( $options ) {
 	}
 
 	return array(
-		'label' => $label,
-		'title' => __( 'Sort', 'wporg' ),
-		'key' => 'orderby',
-		'action' => home_url( '/archives/' ),
-		'options' => array(
+		'label'    => $label,
+		'title'    => __( 'Sort', 'wporg' ),
+		'key'      => 'orderby',
+		'action'   => home_url( '/archives/' ),
+		'options'  => array(
 			'date_desc' => __( 'Newest', 'wporg' ),
-			'date_asc' => __( 'Oldest', 'wporg' ),
+			'date_asc'  => __( 'Oldest', 'wporg' ),
 		),
 		'selected' => array( $sort ),
 	);
@@ -270,16 +266,16 @@ function modify_query( $query ) {
 /**
  * Provide a list of local navigation menus.
  */
-function add_site_navigation_menus( $menus ) {
+function add_site_navigation_menus() {
 	return array(
 		'showcase' => array(
 			array(
 				'label' => __( 'Submit a site', 'wporg' ),
-				'url' => '/submit-a-wordpress-site/',
+				'url'   => '/submit-a-wordpress-site/',
 			),
 			array(
 				'label' => __( 'View all sites', 'wporg' ),
-				'url' => '/archives/',
+				'url'   => '/archives/',
 			),
 		),
 	);
@@ -288,11 +284,10 @@ function add_site_navigation_menus( $menus ) {
 /**
  * Update the archive title for all filter views.
  *
- * @param string   $block_content The block content.
- * @param array    $block         The full block, including name and attributes.
- * @param WP_Block $instance      The block instance.
+ * @param string $block_content The block content.
+ * @param array  $block         The full block, including name and attributes.
  */
-function update_archive_title( $block_content, $block, $instance ) {
+function update_archive_title( $block_content, $block ) {
 	global $wp_query;
 	$attributes = $block['attrs'];
 
@@ -311,13 +306,13 @@ function update_archive_title( $block_content, $block, $instance ) {
 			$title = __( 'All sites', 'wporg' );
 		}
 
-		$tag_name           = isset( $attributes['level'] ) ? 'h' . (int) $attributes['level'] : 'h1';
-		$align_class_name   = empty( $attributes['textAlign'] ) ? '' : "has-text-align-{$attributes['textAlign']}";
+		$tag_name         = isset( $attributes['level'] ) ? 'h' . (int) $attributes['level'] : 'h1';
+		$align_class_name = empty( $attributes['textAlign'] ) ? '' : "has-text-align-{$attributes['textAlign']}";
 
 		// Required to prevent `block_to_render` from being null in `get_block_wrapper_attributes`.
-		$parent = WP_Block_Supports::$block_to_render;
+		$parent                             = WP_Block_Supports::$block_to_render;
 		WP_Block_Supports::$block_to_render = $block;
-		$wrapper_attributes = get_block_wrapper_attributes( array( 'class' => $align_class_name ) );
+		$wrapper_attributes                 = get_block_wrapper_attributes( array( 'class' => $align_class_name ) );
 		WP_Block_Supports::$block_to_render = $parent;
 
 		return sprintf(

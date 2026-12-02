@@ -12,7 +12,7 @@ use Tonesque;
 use function WordPressdotorg\Theme\Showcase_2022\get_site_domain;
 
 add_action( 'init', __NAMESPACE__ . '\init' );
-add_filter( 'render_block_core/group', __NAMESPACE__ . '\inject_background_color', 10, 3 );
+add_filter( 'render_block_core/group', __NAMESPACE__ . '\inject_background_color', 10, 2 );
 
 /**
  * Registers the block using the metadata loaded from the `block.json` file.
@@ -35,8 +35,8 @@ function init() {
  */
 function get_site_screenshot_src( $post, $type = 'desktop', $size = 'screenshot-desktop' ) {
 	$screenshot_url = false;
-	$media_id = get_post_meta( $post->ID, 'screenshot-' . $type, true );
-	$cache_key = '20230913'; // To break out of cached image.
+	$media_id       = get_post_meta( $post->ID, 'screenshot-' . $type, true );
+	$cache_key      = '20230913'; // To break out of cached image.
 
 	$all_sizes = wp_get_registered_image_subsizes();
 	if ( ! isset( $all_sizes[ $size ] ) ) {
@@ -49,17 +49,17 @@ function get_site_screenshot_src( $post, $type = 'desktop', $size = 'screenshot-
 
 	if ( ! $screenshot_url ) {
 		$requested_url = 'https://' . get_site_domain( $post ) . '?v=' . $cache_key;
-		$image_width = $all_sizes[ $size ]['width'];
-		$image_height = $all_sizes[ $size ]['height'];
+		$image_width   = $all_sizes[ $size ]['width'];
+		$image_height  = $all_sizes[ $size ]['height'];
 
 		$screenshot_url = add_query_arg(
 			array(
 				'scale' => 2,
-				'w' => $image_width,
-				'vpw' => 'mobile' === $type ? 375 : 1920,
-				'vph' => 'mobile' === $type ? 667 : 1080,
+				'w'     => $image_width,
+				'vpw'   => 'mobile' === $type ? 375 : 1920,
+				'vph'   => 'mobile' === $type ? 667 : 1080,
 			),
-			'https://s0.wp.com/mshots/v1/' . urlencode( $requested_url ),
+			'https://s0.wp.com/mshots/v1/' . rawurlencode( $requested_url ),
 		);
 	} elseif ( function_exists( 'jetpack_photon_url' ) ) {
 		// Use Jetpack cache for non mShot images
@@ -74,13 +74,12 @@ function get_site_screenshot_src( $post, $type = 'desktop', $size = 'screenshot-
 /**
  * Filter the group content and inject a background color if we find the background class.
  *
- * @param string   $block_content The block content.
- * @param array    $block         The full block, including name and attributes.
- * @param WP_Block $instance      The block instance.
+ * @param string $block_content The block content.
+ * @param array  $block         The full block, including name and attributes.
  *
  * @return string Returns the block markup.
  */
-function inject_background_color( $block_content, $block, $instance ) {
+function inject_background_color( $block_content, $block ) {
 	$class = 'has-feature-color-background';
 	if ( ! isset( $block['attrs']['className'] ) || $block['attrs']['className'] !== $class ) {
 		return $block_content;
@@ -97,7 +96,7 @@ function inject_background_color( $block_content, $block, $instance ) {
 	$style = $html->get_attribute( 'style' );
 
 	// Remove existing background if there is one.
-	$style = preg_replace( '/background-color:[^;]+;/', '', $style );
+	$style  = preg_replace( '/background-color:[^;]+;/', '', $style );
 	$style .= ';background-color:' . esc_attr( $color );
 	$style .= ';--wporg-site-screenshot--background-color:' . esc_attr( $color );
 	$html->set_attribute( 'style', $style );

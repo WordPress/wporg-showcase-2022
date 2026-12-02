@@ -25,14 +25,14 @@ function render( $attributes, $content, $block ) {
 	}
 
 	$post_id = $block->context['postId'];
-	$domain = get_post_meta( $post_id, 'domain', true );
+	$domain  = get_post_meta( $post_id, 'domain', true );
 	if ( ! $domain ) {
 		return '';
 	}
 
-	$pretty_domain = str_replace( 'www.', '', parse_url( $domain, PHP_URL_HOST ) );
+	$pretty_domain = str_replace( 'www.', '', wp_parse_url( $domain, PHP_URL_HOST ) );
 	// If the entered URL has a path, that should be included.
-	$path = parse_url( $domain, PHP_URL_PATH );
+	$path = wp_parse_url( $domain, PHP_URL_PATH );
 	if ( '/' !== $path ) {
 		$pretty_domain .= $path;
 	}

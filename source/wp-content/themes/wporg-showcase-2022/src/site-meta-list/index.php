@@ -45,52 +45,52 @@ function render( $attributes, $content, $block ) {
 	$meta_fields = array(
 		array(
 			'label' => __( 'Site title', 'wporg' ),
-			'type' => 'other',
-			'key' => 'post_title',
+			'type'  => 'other',
+			'key'   => 'post_title',
 		),
 		array(
 			'label' => __( 'Author', 'wporg' ),
-			'type' => 'meta',
-			'key' => 'author',
+			'type'  => 'meta',
+			'key'   => 'author',
 		),
 		array(
 			'label' => __( 'URL', 'wporg' ),
-			'type' => 'other',
-			'key' => 'domain',
+			'type'  => 'other',
+			'key'   => 'domain',
 		),
 		array(
 			'label' => __( 'Country', 'wporg' ),
-			'type' => 'meta',
-			'key' => 'country',
+			'type'  => 'meta',
+			'key'   => 'country',
 		),
 		array(
 			'label' => __( 'Category', 'wporg' ),
-			'type' => 'taxonomy',
-			'key' => 'category',
+			'type'  => 'taxonomy',
+			'key'   => 'category',
 		),
 		array(
 			'label' => __( 'Flavor', 'wporg' ),
-			'type' => 'taxonomy',
-			'key' => 'flavor',
+			'type'  => 'taxonomy',
+			'key'   => 'flavor',
 		),
 		array(
 			'label' => __( 'Published', 'wporg' ),
-			'type' => 'other',
-			'key' => 'published',
+			'type'  => 'other',
+			'key'   => 'published',
 		),
 		array(
 			'label' => __( 'Site tags', 'wporg' ),
-			'type' => 'taxonomy',
-			'key' => 'post_tag',
+			'type'  => 'taxonomy',
+			'key'   => 'post_tag',
 		),
 	);
-	$show_label = $attributes['showLabel'] ?? false;
+	$show_label  = $attributes['showLabel'] ?? false;
 
 	if ( isset( $attributes['meta'] ) ) {
 		$meta_fields = array_filter(
 			$meta_fields,
 			function ( $field ) use ( $attributes ) {
-				return in_array( $field['key'], $attributes['meta'] );
+				return in_array( $field['key'], $attributes['meta'], true );
 			}
 		);
 	}
@@ -112,7 +112,7 @@ function render( $attributes, $content, $block ) {
 		}
 	}
 
-	$class = $show_label ? '' : 'has-hidden-label';
+	$class              = $show_label ? '' : 'has-hidden-label';
 	$wrapper_attributes = get_block_wrapper_attributes( array( 'class' => $class ) );
 	return sprintf(
 		'<div %s><table>%s</table></div>',
