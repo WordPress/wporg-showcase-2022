@@ -33,8 +33,8 @@
 			</div>
 			<!-- /wp:group -->
 
-			<!-- wp:paragraph {"style":{"spacing":{"margin":{"top":"var:preset|spacing|20"}}},"className":"has-link-no-underline"} -->
-			<p class="has-link-no-underline" style="margin-top:var(--wp--preset--spacing--20)"><a href="<?php echo esc_url( home_url( '/browse/' ) ); ?>"><?php _e( 'View all tags', 'wporg' ); ?></a></p>
+			<!-- wp:paragraph {"style":{"spacing":{"margin":{"top":"var:preset|spacing|30"}}},"className":"has-link-no-underline"} -->
+			<p class="has-link-no-underline" style="margin-top:var(--wp--preset--spacing--30)"><a href="<?php echo esc_url( home_url( '/browse/' ) ); ?>"><?php _e( 'Browse sites by tag', 'wporg' ); ?></a></p>
 			<!-- /wp:paragraph -->
 		</div>
 		<!-- /wp:column -->
