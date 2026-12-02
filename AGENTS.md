@@ -30,7 +30,7 @@ JS/CSS linting lives in the theme workspace: `npm run lint:js -w wporg-showcase-
 
 There is **no test suite** in this repo. CI runs linting only (`.github/workflows/linters.yml`, via `wporg-repo-tools`).
 
-Node version is pinned in `.nvmrc` (24).
+Node version is pinned in `.nvmrc` (26).
 
 ## Build & deploy
 
