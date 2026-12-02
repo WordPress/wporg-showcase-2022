@@ -72,11 +72,13 @@
 
 		<!-- wp:paragraph {"align":"center"} -->
 		<p class="has-text-align-center">
-			<?php printf(
+			<?php
+			printf(
 				/* translators: %s is url of the post archives. */
 				wp_kses_post( __( 'View <a href="%s">all sites</a> or try a different search. ', 'wporg' ) ),
 				esc_url( home_url( '/archives/' ) )
-			); ?>
+			);
+			?>
 		</p>
 		<!-- /wp:paragraph -->
 	<!-- /wp:query-no-results -->

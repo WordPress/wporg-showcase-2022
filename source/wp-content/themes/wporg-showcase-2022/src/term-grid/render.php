@@ -4,11 +4,11 @@
  */
 
 $args = array(
-	'taxonomy' => $attributes['term'],
+	'taxonomy'     => $attributes['term'],
 	'hierarchical' => false,
-	'orderby' => 'name',
-	'order' => 'ASC',
-	'show_count' => ! empty( $attributes['showPostCounts'] ),
+	'orderby'      => 'name',
+	'order'        => 'ASC',
+	'show_count'   => ! empty( $attributes['showPostCounts'] ),
 );
 
 $terms = get_categories( $args );

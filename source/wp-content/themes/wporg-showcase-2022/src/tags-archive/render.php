@@ -4,10 +4,10 @@
  */
 
 $args = array(
-	'taxonomy' => 'post_tag',
+	'taxonomy'     => 'post_tag',
 	'hierarchical' => false,
-	'orderby' => 'name',
-	'order' => 'ASC',
+	'orderby'      => 'name',
+	'order'        => 'ASC',
 );
 
 $terms = get_categories( $args );
