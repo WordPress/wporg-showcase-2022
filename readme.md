@@ -112,4 +112,3 @@ These must be run in the project's root folder, _not_ in theme/plugin subfolders
     ```bash
     npm run lighthouse
     ```
-
