@@ -61,9 +61,11 @@ function get_post_tag_options() {
 			return strcmp( strtolower( $a->name ), strtolower( $b->name ) );
 		}
 	);
-	$selected = isset( $wp_query->query['tag'] ) ? (array) $wp_query->query['tag'] : array();
-	$count    = count( $selected );
-	$label    = sprintf(
+	$term_options = array_combine( wp_list_pluck( $tags, 'slug' ), wp_list_pluck( $tags, 'name' ) );
+	$selected     = isset( $wp_query->query['tag'] ) ? (array) $wp_query->query['tag'] : array();
+	$selected     = filter_listed_terms( $selected, $term_options );
+	$count        = count( $selected );
+	$label        = sprintf(
 		/* translators: The dropdown label for filtering, %s is the selected term count. */
 		_n( 'Popular tags <span>%s</span>', 'Popular tags <span>%s</span>', $count, 'wporg' ),
 		$count
@@ -73,8 +75,29 @@ function get_post_tag_options() {
 		'title'    => __( 'Popular tags', 'wporg' ),
 		'key'      => 'tag',
 		'action'   => home_url( '/archives/' ),
-		'options'  => array_combine( wp_list_pluck( $tags, 'slug' ), wp_list_pluck( $tags, 'name' ) ),
+		'options'  => $term_options,
 		'selected' => $selected,
+	);
+}
+
+/**
+ * Keep only the selected terms that the filter lists as options.
+ *
+ * Archives for an unlisted term, such as `featured` or a less-used tag, would otherwise mark the filter as applied.
+ *
+ * @param array $selected The selected term values.
+ * @param array $options  The filter options, keyed by term value.
+ * @return array The selected values that are listed options.
+ */
+function filter_listed_terms( $selected, $options ) {
+	$values = array_keys( $options );
+	return array_values(
+		array_filter(
+			$selected,
+			function ( $value ) use ( $values ) {
+				return in_array( $value, $values ); // phpcs:ignore WordPress.PHP.StrictInArray.MissingTrueStrict -- Numeric option keys and URL values may differ in type.
+			}
+		)
 	);
 }
 
@@ -125,7 +148,8 @@ function get_category_options() {
 		$args['exclude'] = $featured->term_id;
 	}
 
-	$categories = get_terms( $args );
+	$categories   = get_terms( $args );
+	$term_options = array_combine( wp_list_pluck( $categories, 'term_id' ), wp_list_pluck( $categories, 'name' ) );
 
 	$selected = isset( $wp_query->query['cat'] ) ? (array) $wp_query->query['cat'] : array();
 
@@ -137,8 +161,9 @@ function get_category_options() {
 		}
 	}
 
-	$count = count( $selected );
-	$label = sprintf(
+	$selected = filter_listed_terms( $selected, $term_options );
+	$count    = count( $selected );
+	$label    = sprintf(
 		/* translators: The dropdown label for filtering, %s is the selected term count. */
 		_n( 'Categories <span>%s</span>', 'Categories <span>%s</span>', $count, 'wporg' ),
 		$count
@@ -148,7 +173,7 @@ function get_category_options() {
 		'title'    => __( 'Categories', 'wporg' ),
 		'key'      => 'cat',
 		'action'   => home_url( '/archives/' ),
-		'options'  => array_combine( wp_list_pluck( $categories, 'term_id' ), wp_list_pluck( $categories, 'name' ) ),
+		'options'  => $term_options,
 		'selected' => $selected,
 	);
 }
