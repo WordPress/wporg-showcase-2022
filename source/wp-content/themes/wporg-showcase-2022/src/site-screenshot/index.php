@@ -90,7 +90,7 @@ function inject_background_color( $block_content, $block ) {
 		return $block_content;
 	}
 
-	// Use the html tag processer to merge with any existing styles.
+	// Use the html tag processor to merge with any existing styles.
 	$html = new \WP_HTML_Tag_Processor( $block_content );
 	$html->next_tag();
 	$style = (string) $html->get_attribute( 'style' );

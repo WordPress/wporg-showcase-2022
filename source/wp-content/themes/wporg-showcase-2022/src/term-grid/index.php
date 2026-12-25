@@ -31,7 +31,7 @@ function init() {
 
 	$variations = array();
 
-	// Create and register the eligible taxonomies variations.
+	// Create and register the eligible taxonomy variations.
 	foreach ( $taxonomies as $taxonomy ) {
 		$variation = array(
 			'name'        => $taxonomy->name,
