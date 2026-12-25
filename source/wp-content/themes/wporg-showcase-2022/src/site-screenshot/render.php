@@ -39,7 +39,7 @@ if ( $has_responsive_images ) {
 	$screenshot_srcset  = trim( $screenshot_srcset, ', ' );
 
 	// Set up the sizes attribute. The value here should reflect the width of
-	// the column, i.e., the displayed with of the image.
+	// the column, i.e., the displayed width of the image.
 	if ( 'grid' === $attributes['location'] ) {
 		// On very large screens, columns are a fixed size.
 		$sizes = '(min-width: 1920px) 533px,';

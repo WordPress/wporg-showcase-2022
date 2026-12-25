@@ -1,7 +1,7 @@
 <?php
 /**
  * Block Name: Site Meta List
- * Description: Display a site meta data as a list.
+ * Description: Display site metadata as a list.
  *
  * @package wporg-showcase-2022
  */
